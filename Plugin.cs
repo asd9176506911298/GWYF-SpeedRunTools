@@ -41,6 +41,12 @@ namespace GambleWithYourFriendsSpeedRunTools
                 Plugin.Logger.LogInfo("Toggled Trigger Visualizer: " + _enabled);
             }
 
+            if (Keyboard.current != null && Keyboard.current.f12Key.wasPressedThisFrame)
+            {
+                InputEvents.IsDev = !InputEvents.IsDev;
+                Plugin.Logger.LogInfo("Toggled Dev Feature: " + InputEvents.IsDev);
+            }
+
             ClearLines();
             if (!_enabled) return;
 
